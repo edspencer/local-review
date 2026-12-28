@@ -7,6 +7,17 @@ The highlights of each release. The full list is in
 [CHANGELOG.md](https://github.com/edspencer/local-review/blob/main/CHANGELOG.md), and each version's notes are on
 [GitHub Releases](https://github.com/edspencer/local-review/releases).
 
+## Coming in 0.18.0: wrap long lines
+
+Not released yet.
+
+- **Wrap long lines in the diff.** Files changed has a **Wrap** button, and the `w` key, to fold long lines instead of
+  scrolling sideways. It's off by default, and your choice is remembered in the browser.
+- **As many tabs as you like.** Open tabs share one live-update connection, so a seventh tab no longer sits on
+  "Loading…" forever.
+- **Node.js 22.12 or later.** Local Review used to run on 22.0. If yours is older than 22.12, update Node first;
+  `local-review doctor` tells you.
+
 ## 0.16.0: `local-review update` and `doctor`
 
 - **`local-review update`** installs the latest version and restarts the service onto it. It asks first, waits while

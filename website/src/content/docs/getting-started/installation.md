@@ -3,7 +3,7 @@ title: Installation
 description: Run Local Review with npx, install it globally (and as a service that starts at login), or run it from a clone.
 ---
 
-Local Review is a Node.js app that runs on your own machine. It needs **Node.js 22 or later** and **git**, and supports
+Local Review is a Node.js app that runs on your own machine. It needs **Node.js 22.12 or later** and **git**, and supports
 **macOS and Linux**. Windows is untested: it may work, but nothing is promised.
 
 ## Run it with npx

@@ -10,7 +10,7 @@ short version.
 
 ## Setup
 
-You need Node.js 22 or later (`.nvmrc` says 22) and git, on macOS or Linux.
+You need Node.js 22.12 or later (`.nvmrc` says 22) and git, on macOS or Linux.
 
 ```sh
 git clone https://github.com/edspencer/local-review.git
