@@ -512,7 +512,7 @@ Checks this install, one line each: `✓` fine, `!` a warning, `✗` a problem, 
 
 ```text
 $ local-review doctor
-✓ Node 22.12.0 (Local Review needs >=22)
+✓ Node 22.12.0 (Local Review needs >=22.12)
 ✓ Local Review 0.16.0, installed globally with npm: `local-review update` can update it
 ✓ the service is installed (systemd): ~/.config/systemd/user/local-review-server.service
 ✓ http://localhost:5622 is running 0.16.0

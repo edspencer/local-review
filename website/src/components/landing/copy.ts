@@ -27,7 +27,7 @@ export const hero = {
 export const QUICKSTART = {
 	id: 'quickstart',
 	label: 'Quick start',
-	blurb: 'Needs Node 22+ and git. Reads your repos, never writes to them. Its first page adds example projects in one click.',
+	blurb: 'Needs Node 22.12+ and git. Reads your repos, never writes to them. Its first page adds example projects in one click.',
 	command: 'npx local-review',
 	link: { text: 'Set up your first project', href: '/getting-started/quickstart/' },
 	/** The line under the blurb: for when it's part of every day. */

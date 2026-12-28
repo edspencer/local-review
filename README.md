@@ -12,7 +12,7 @@
   <a href="https://www.npmjs.com/package/local-review"><img alt="npm" src="https://img.shields.io/npm/v/local-review?color=4a1942"></a>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue"></a>
   <a href="https://local-review.edspencer.net"><img alt="Docs" src="https://img.shields.io/badge/docs-local--review.edspencer.net-4a1942"></a>
-  <img alt="Node.js 22 or later" src="https://img.shields.io/badge/node-%E2%89%A522-339933">
+  <img alt="Node.js 22.12 or later" src="https://img.shields.io/badge/node-%E2%89%A522.12-339933">
 </p>
 
 <p align="center">
@@ -46,7 +46,7 @@ GitHub stacked PRs.
 
 ## Quickstart
 
-Needs Node.js 22 or later and git, on macOS or Linux. To look around first, run `npx local-review` and click **Add
+Needs Node.js 22.12 or later and git, on macOS or Linux. To look around first, run `npx local-review` and click **Add
 the example projects**: a made-up app reviewed across four repos.
 
 ```sh
