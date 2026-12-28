@@ -7,9 +7,7 @@ The highlights of each release. The full list is in
 [CHANGELOG.md](https://github.com/edspencer/local-review/blob/main/CHANGELOG.md), and each version's notes are on
 [GitHub Releases](https://github.com/edspencer/local-review/releases).
 
-## Coming in 0.18.0: wrap long lines
-
-Not released yet.
+## 0.18.0: wrap long lines
 
 - **Wrap long lines in the diff.** Files changed has a **Wrap** button, and the `w` key, to fold long lines instead of
   scrolling sideways. It's off by default, and your choice is remembered in the browser.
