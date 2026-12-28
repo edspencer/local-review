@@ -3,6 +3,7 @@ import { FileDiff, type DiffLineAnnotation, type FileDiffOptions } from '@pierre
 import { DiffHunksRenderer, parseDiffFromFile, type FileDiffMetadata, type SelectedLineRange } from '@pierre/diffs';
 import type { FileData, Review, Thread } from './api';
 import { CommentForm, ThreadView, type ThreadActions } from './Comments';
+import { focusWhenShown } from './focusWhenShown';
 import { NO_FOLDS, isFolded, reconcileFolds, setFolded, type FoldState } from './threadFold';
 import { isTyping, useLocalStorage } from './util';
 import { isOpen as isOpenThread } from '../shared/threads';
@@ -82,6 +83,9 @@ interface OpenDraft {
   at: Draft;
 }
 
+/** The inline form to put the cursor in: set each time one is opened, cleared (null) once it has focus. */
+const FocusDraft = createContext<{ key: string | null }>({ key: null });
+
 interface AnnMeta {
   key: string;
   threads: Thread[];
@@ -118,7 +122,8 @@ export function FilesChanged({ files: gitOrder, review, actions, newThread, setV
     for (const d of inline) m.set(d.at.path, [...(m.get(d.at.path) ?? []), d]);
     return m;
   }, [inline]);
-  /** Open a comment form on these lines (if there isn't one already), closing any other one that's still empty. */
+  const [focusDraft, setFocusDraft] = useState<{ key: string | null }>({ key: null });
+  /** Open a comment form on these lines (if there isn't one already) and focus it, closing any other one that's still empty. */
   const openDraft = useCallback(
     (at: Draft, lineText: string | undefined) => {
       if (!scope) return;
@@ -127,6 +132,7 @@ export function FilesChanged({ files: gitOrder, review, actions, newThread, setV
       }
       const id = { kind: 'inline' as const, ...scope, at: cleanAt(at), lineText };
       if (!draftStore.get(draftKey(id))) draftStore.put(id, { text: '', base: '' });
+      setFocusDraft({ key: draftKey(id) });
     },
     [scope],
   );
@@ -240,6 +246,7 @@ export function FilesChanged({ files: gitOrder, review, actions, newThread, setV
 
   return (
     <FoldContext.Provider value={foldCtx}>
+    <FocusDraft.Provider value={focusDraft}>
     <div className="files-changed">
       <div className="files-toolbar">
         <button className="btn btn-sm btn-octicon-only" title={treeOpen ? 'Hide file tree' : 'Show file tree'} onClick={() => setTreeOpen(!treeOpen)}>
@@ -295,6 +302,7 @@ export function FilesChanged({ files: gitOrder, review, actions, newThread, setV
         </div>
       </div>
     </div>
+    </FocusDraft.Provider>
     </FoldContext.Provider>
   );
 }
@@ -879,8 +887,15 @@ function DiffBody({ file: f, threads, diffStyle, wrap, drafts, openDraft, action
 /** An inline comment form: its text is the draft (cleared once the comment is added, or cancelled). */
 function InlineDraft({ d, newThread, outside, onDone }: { d: OpenDraft; newThread: (d: Draft, body: string, publish: boolean) => Promise<unknown>; outside?: boolean; onDone: () => void }) {
   const id = useScopedId('inline', { at: d.at });
+  const ref = useRef<HTMLDivElement>(null);
+  // only when it's just been opened: not when it comes back with the tab, or the diff is laid out again
+  const focus = useContext(FocusDraft);
+  useEffect(() => {
+    const box = focus.key === d.key ? ref.current?.querySelector('textarea') : null;
+    return box ? focusWhenShown(box, () => { focus.key = null; }) : undefined;
+  }, [focus, d.key]);
   return (
-    <div className="thread draft">
+    <div className="thread draft" ref={ref}>
       <div className="draft-label">
         Commenting on {rangeText(d.at.side, d.at.line, d.at.start_line, d.at.start_side)}
         {outside && <> ({d.at.side === 'left' ? 'old' : 'new'} file), outside the visible diff</>}
@@ -889,7 +904,6 @@ function InlineDraft({ d, newThread, outside, onDone }: { d: OpenDraft; newThrea
         draftId={id}
         placeholder="Leave a comment"
         submitLabel="Add comment"
-        autoFocus
         compact
         publishable
         onCancel={onDone}
