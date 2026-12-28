@@ -1,5 +1,17 @@
 # local-review
 
+## 0.18.0
+
+### Minor Changes
+
+- [#117](https://github.com/edspencer/local-review/pull/117) [`49a19b2`](https://github.com/edspencer/local-review/commit/49a19b2f2b16a54bbef06252bb1ff566e1f1153c) Thanks [@dependabot](https://github.com/apps/dependabot)! - Local Review now needs **Node.js 22.12 or later** (it was 22.0), because its web server library, hono 5, does. If `node --version` says 22.0 to 22.11, update Node before you update Local Review; `local-review doctor` tells you if yours is too old.
+
+- [#100](https://github.com/edspencer/local-review/pull/100) [`2b3dd6b`](https://github.com/edspencer/local-review/commit/2b3dd6b6c445597544f42087700f984d08e96722) Thanks [@ondrej-kvasnovsky](https://github.com/ondrej-kvasnovsky)! - Files changed has a **Wrap** button, and the `w` key, to wrap long lines in the diff instead of scrolling sideways. Your choice is remembered in the browser. Also, several tabs can now stay open at once: they share one live-update connection, so extra tabs no longer sit on "Loading…" forever.
+
+### Patch Changes
+
+- [#120](https://github.com/edspencer/local-review/pull/120) [`c164b8b`](https://github.com/edspencer/local-review/commit/c164b8bf78757c3031335b7a0d816a6a1910d7cb) Thanks [@edspencer](https://github.com/edspencer)! - Clicking the **+** beside a line in Files changed (or dragging over several) puts the cursor in the comment box, so you can type straight away. Before, the box opened without focus and what you typed triggered keyboard shortcuts instead.
+
 ## 0.17.0
 
 ### Minor Changes
